@@ -12,7 +12,6 @@ const routes: Routes = [
   {
     path: 'home',
      component: HomePage,
-    // loadComponent: () => import('./home-page/home-page').then((m) => m.HomePage),
   }
 ];
 

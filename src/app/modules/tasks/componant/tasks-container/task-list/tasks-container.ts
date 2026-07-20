@@ -1,7 +1,7 @@
-import { Component, signal, OnInit, output, DestroyRef, input, computed } from '@angular/core';
+import { Component, signal, OnInit, output, input, computed, ChangeDetectorRef } from '@angular/core';
 import { ITask } from '../../../../../core/interfaces/tasks';
 import { TaskService } from '../../../../../core/services/task-services/task-service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LoaderSrvice } from '../../../../../core/services/loader-srvices';
 @Component({
   selector: 'app-tasks-container',
   standalone: false,
@@ -11,7 +11,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export class TasksContainer implements OnInit {
   constructor(
     private taskService: TaskService,
-    private destroyRef: DestroyRef
+    private loadingService: LoaderSrvice,
   ) { }
   tasks = signal<ITask[]>([]);
   editTask = output<ITask>();
@@ -19,6 +19,34 @@ export class TasksContainer implements OnInit {
   toggleTask = output<ITask>();
   searchTerm = input('');
   statusFilter = input<'all' | 'pending' | 'done'>('all');
+  //view state
+  isError = signal(false);
+  isEmpty = signal(false);
+
+  showLoadingView() {
+    this.loadingService.show();
+    this.isError.set(false);
+    this.isEmpty.set(false);
+  }
+
+  showErrorView() {
+    this.loadingService.hide();
+    this.isError.set(true);
+    this.isEmpty.set(false);
+  }
+
+  showEmptyView() {
+    this.loadingService.hide();
+    this.isError.set(false);
+    this.isEmpty.set(true);
+  }
+
+  showDataView() {
+    this.loadingService.hide();
+    this.isError.set(false);
+    this.isEmpty.set(false);
+  }
+
   onToggleTask(task: ITask) {
     this.toggleTask.emit(task);
   }
@@ -49,14 +77,21 @@ export class TasksContainer implements OnInit {
   onDeleteTaskContainer(task: ITask) {
     this.deleteTaskContainer.emit(task);
   }
-  ngOnInit() {
-    this.taskService.loadTasks();
-    this.taskService.tasks$
-      .pipe(
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe(tasks => {
-        this.tasks.set(tasks);
-      });
-  }
+ngOnInit() {
+  this.showLoadingView(); 
+
+  this.taskService.loadTasks().subscribe({
+    next: (tasks: ITask[]) => {
+      this.tasks.set(tasks);
+      if (tasks.length === 0) {
+        this.showEmptyView();
+      } else {
+        this.showDataView();
+      }
+    },
+    error: () => {
+      this.showErrorView();
+    }
+  });
+}
 }

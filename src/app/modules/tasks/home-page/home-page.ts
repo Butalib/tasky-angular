@@ -12,7 +12,7 @@ export class HomePage {
   //page local state
   constructor(
     private taskService: TaskService
-  ) {}
+  ) { }
   modelMode = signal<'add' | 'edit'>('add');
   isOpenModel = signal(false);
   selectedTask = signal<ITask | null>(null);
@@ -20,7 +20,7 @@ export class HomePage {
   searchTerm = signal('');
   clearSearchTrigger = signal(false);
   statusFilter = signal<'all' | 'pending' | 'done'>('all');
-
+ 
   onSearchChange(value: string) {
     this.searchTerm.set(value);
   }
@@ -29,8 +29,8 @@ export class HomePage {
     this.statusFilter.set(value);
   }
   toggleTask(task: ITask) {
-  this.taskService.updateTask(task).subscribe();
-}
+    this.taskService.updateTask(task).subscribe();
+  }
   openModel() {
     this.modelMode.set('add');
     this.selectedTask.set(null);
@@ -42,7 +42,7 @@ export class HomePage {
     this.isOpenModel.set(false);
     this.selectedTask.set(null);
     this.modelMode.set('add');
-    
+
   }
   onEditTask(task: ITask) {
     this.selectedTask.set(task);
@@ -56,9 +56,9 @@ export class HomePage {
   closeDeleteModelHome() {
     this.isDeleteModelHome.set(false);
   }
-clearSearch() {
-  this.searchTerm.set('');
-  this.clearSearchTrigger.set(!this.clearSearchTrigger());
+  clearSearch() {
+    this.searchTerm.set('');
+    this.clearSearchTrigger.set(!this.clearSearchTrigger());
 
-}
+  }
 }

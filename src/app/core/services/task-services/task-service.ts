@@ -12,11 +12,14 @@ export class TaskService {
   ) {}
   private tasksSubject = new BehaviorSubject<ITask[]>([]);
   tasks$ = this.tasksSubject.asObservable();
+
   loadTasks() {
-    this.apiService.get<ITask[]>('tasks').subscribe((tasks) => {
+  return this.apiService.get<ITask[]>('tasks').pipe(
+    tap(tasks => {
       this.tasksSubject.next(tasks);
-    });
-  }
+    })
+  );
+}
   getTasks() {
     return this.apiService.get<ITask[]>('tasks');
   }

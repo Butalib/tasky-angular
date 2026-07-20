@@ -11,6 +11,7 @@ import { ControlPanal } from './componant/tasks-container/control-panal/control-
 import { DeletModel } from './componant/delet-model/delet-model';
 import { AddEditModel } from './componant/add-edit-model/add-edit-model';
 import { ReactiveFormsModule } from '@angular/forms';
+import { StateMangmentModule } from '../ui/state-mangment-module';
 
 @NgModule({
   declarations: [
@@ -23,6 +24,6 @@ import { ReactiveFormsModule } from '@angular/forms';
     DeletModel,
     AddEditModel,
   ],
-  imports: [CommonModule, TasksRoutingModule , ReactiveFormsModule],
+  imports: [CommonModule, TasksRoutingModule , ReactiveFormsModule ,StateMangmentModule ],
 })
 export class TasksModule {}

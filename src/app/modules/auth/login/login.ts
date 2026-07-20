@@ -46,10 +46,7 @@ export class Login implements OnInit  {
           this.isSubmitted = false;
           this.isloading = false;
           this.changeDetectorRef.detectChanges();
-          // if (this.loginform.invalid) {
-          //   // this.isSubmitted = false;
-          //   return;
-          // }
+
           this.toaster.success('Login successful!', 'Success');
           this.router.navigate(['/tasks']);
         } else {
@@ -57,7 +54,6 @@ export class Login implements OnInit  {
           this.changeDetectorRef.detectChanges(); 
           this.toaster.error('Invalid email or password.', 'Login Error');
         }
-        // this.isSubmitted = false;
       },
       error: (err) => {
         
