@@ -1,0 +1,22 @@
+<section id="home-section" class="home-container ">
+            <header class="home-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <h2>To-Do</h2>
+                </div>
+
+                <div class="profile-trigger" for="profile-icon">
+                    <i (click)="openProfileMenu()" id="profile-icon" class="fa-solid fa-circle-user"></i>
+                    <app-profile
+                    [isOpen]="isProfileMenuOpen()"
+                    (close)="closeProfileMenu()"
+                    >
+
+                    </app-profile>
+                </div>
+            </header>
+</section>

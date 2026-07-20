@@ -1,0 +1,29 @@
+@if(isOpen())
+{<div class="overlay " (click)="onClose()"></div>
+<div id="task-modal" class="task-modal ">
+    <header class="modal-header">
+        <h3>
+            {{ mode() === 'add' ? 'Add New Task' : 'Edit Task' }}
+        </h3> <button id="close-modal-btn" class="icon-btn" (click)="onClose()"><i
+                class="fa-solid fa-xmark"></i></button>
+    </header>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+            <label for="task-header-input">Task Title</label>
+            <input type="text" id="task-header-input" formControlName="title" required placeholder="E.g.">
+        </div>
+        <div class="input-group">
+            <label for="task-desc-input">Description</label>
+            <textarea id="task-desc-input" rows="3" formControlName="description" required
+                placeholder="Add more details about this task..."></textarea>
+        </div>
+        <div class="modal-footer">
+            <button type="button" id="cancel-task-btn" class="cancel-btn" (click)="close.emit()">Cancel</button>
+            <button type="submit" class="primary-btn save-btn">
+                {{ mode() === 'add' ? 'Save Task' : 'Update Task' }}
+            </button>
+        </div>
+    </form>
+</div>
+}

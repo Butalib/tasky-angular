@@ -1,0 +1,25 @@
+@if (isOpen()) {
+
+<div id="popup-overlay" class="overlay " (click)="closeProfileMenu()"></div>
+
+<div id="profile-popup" class="profile-popup ">
+    <div class="popup-header">
+        <h3>Hi,
+            <span id="display-username">
+                <div id="username">{{ username }}</div>
+            </span>
+        </h3>
+    </div>
+    <button id="logout-btn" class="logout-btn" (click)="startConfirmLogout()" [disabled]="isConfirmingLogout">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+        <!-- Logout -->
+        @if(!isConfirmingLogout) {
+        Logout
+        } @else {
+        {{ countdown() }}s
+        }
+    </button>
+</div>
+
+}

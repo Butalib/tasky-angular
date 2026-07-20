@@ -1,0 +1,24 @@
+<section class="home-container">
+    <app-header></app-header>
+
+
+    <app-control-panal (addClicked)="openModel()" (searchChanged)="onSearchChange($event)"
+    [clearTrigger]="clearSearchTrigger()"
+        (filterChanged)="onFilterChange($event)">
+    </app-control-panal>
+
+
+    <app-tasks-container [searchTerm]="searchTerm()" [statusFilter]="statusFilter()" (editTask)="onEditTask($event)"
+    (toggleTask)="toggleTask($event)"
+    (deleteTaskContainer)="openDeleteModelHome($event)">
+    </app-tasks-container>
+
+
+    <app-add-edit-model [isOpen]="isOpenModel()" [selectedTask]="selectedTask()" (close)="closeModel()"
+        [mode]="modelMode()"></app-add-edit-model>
+
+
+    <app-delet-model [isOpen]="isDeleteModelHome()" [selectedTask]="selectedTask()"
+        (close)="closeDeleteModelHome()"></app-delet-model>
+
+</section>

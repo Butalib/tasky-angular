@@ -1,0 +1,25 @@
+<li class="todo-item" [class.completed]="task().completed" data-id="${task.id}">
+    <div class="todo-icon">
+        <i class="fa-solid fa-thumbtack"></i>
+    </div>
+
+    <div class="todo-details">
+        <h4 class="todo-title">{{ task().title }}</h4>
+        <p class="todo-desc">{{ task().description }}</p>
+        <!-- <p class="todo-desc">{{ task().completed }}</p> -->
+    </div>
+
+    <div class="todo-status">
+        <input type="checkbox" (change)="onToggleCompleted()" class="status-checkbox" [checked]="task().completed"
+            title="Mark as done">
+    </div>
+
+    <div class="todo-actions">
+        <button (click)="onEdit()" class="action-btn edit-btn" title="Edit Task">
+            <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+        <button (click)="onDelete()" class="action-btn delete-btn" title="Delete Task">
+            <i class="fa-solid fa-trash-can"></i>
+        </button>
+    </div>
+</li>

@@ -1,0 +1,48 @@
+
+<section class="auth-page">
+    <section class="login-container">
+    
+        <figure class="login-image ">
+            <img draggable="false" src="assets/img/sec1/login.jpg" alt="Welcome to To-Do App">
+        </figure>
+    
+        <article class="login-content">
+            <header>
+                <h1>Login</h1>
+                <p>Welcome back! Please login to your account.</p>
+            </header>
+    
+            <form [formGroup]="loginform" (ngSubmit)="onSubmit()" >
+                <div class="input-group">
+                    <label for="user-email">Email</label>
+                    <input type="email" formControlName="email" required placeholder="Enter your email">
+                </div>
+    
+                <div class="input-group">
+                    <label for="user-password">Password</label>
+                    <input type="password" formControlName="password" required placeholder="Enter your password">
+                </div>
+    
+                <button type="submit" class="primary-btn" [disabled]="loginform.invalid">
+                    <span class="primary-btn__content">
+                        @if(isloading){
+                        <span class="primary-btn__spinner">
+                            <app-btn-spinner />
+                        </span>
+                        }@else{
+                        <span class="primary-btn__label">Login</span>
+                        }
+                    </span>
+                </button>
+                <div class="register-link-container">
+                    <p>Don't have an account?
+                        <button type="button" class="secondary-btn" routerLink="/auth/register">
+                            Register
+                        </button>
+                    </p>
+                </div>
+            </form>
+        </article>
+    
+    </section>
+</section>

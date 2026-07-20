@@ -1,0 +1,140 @@
+/* todo item */
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    gap: 1.5rem;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.todo-item:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateY(2px);
+}
+
+/* left icon */
+.todo-icon {
+    width: 45px;
+    height: 45px;
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+
+.todo-details {
+    flex: 1;
+}
+
+.todo-title {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    transition: color 0.3s ease;
+}
+
+.todo-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* status checkbox */
+.todo-status {
+    display: flex;
+    align-items: center;
+}
+
+.status-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+    accent-color: var(--success-color);
+}
+
+
+.todo-actions {
+    display: flex;
+    gap: 0.625rem;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+
+.edit-btn {
+    color: var(--success-color);
+}
+
+.edit-btn:hover {
+    color: var(--success-color);
+    background-color: var(--primary-light);
+}
+
+.delete-btn {
+    color: var(--error-color);
+}
+.todo-item.completed {
+    opacity: .75;
+    background: #f8f8f8;
+}
+
+.todo-item.completed .todo-title {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.todo-item.completed .todo-desc {
+    color: #999;
+}
+
+.todo-item.completed img {
+    filter: grayscale(100%);
+}
+
+.delete-btn:hover {
+    background-color: #fee2e2;
+}
+@media (max-width:768px){
+
+.todo-item{
+
+    flex-direction:column;
+    align-items:flex-start;
+    gap:16px;
+
+}
+
+.todo-actions{
+
+    width:100%;
+    justify-content:flex-end;
+
+}
+
+.todo-status{
+
+    width:100%;
+    display:flex;
+    justify-content:flex-end;
+
+}
+
+}

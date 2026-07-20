@@ -1,0 +1,13 @@
+            <section class="todo-list-container">
+                <ul id="todo-list" class="todo-list">
+                    @for(task of visibleTasks(); track task.id){
+                        <app-task
+                         [task]="task"
+                         (edit)="onEditTask($event)"
+                            (deleteTaskCompo)="onDeleteTaskContainer($event)"
+                            (toggleCompleted)="onToggleTask($event)"
+
+                         ></app-task>
+                    }
+                </ul>
+            </section>

@@ -1,0 +1,32 @@
+.todo-list-container {
+    padding: 1.5rem 2rem;
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+
+@media (max-width: 600px) {
+    .todo-list-container {
+        max-height: 80vh;
+    }
+
+    .todo-item {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .todo-details {
+        min-width: 100%;
+    }
+
+    .todo-actions .todo-status {
+        margin-left: auto;
+    }
+}
