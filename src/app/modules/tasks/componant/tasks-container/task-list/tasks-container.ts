@@ -22,9 +22,11 @@ export class TasksContainer implements OnInit {
   //view state
   isError = signal(false);
   isEmpty = signal(false);
+  isLoading = signal(true);
 
   showLoadingView() {
     this.loadingService.show();
+    this.isLoading.set(true);
     this.isError.set(false);
     this.isEmpty.set(false);
   }
@@ -33,18 +35,21 @@ export class TasksContainer implements OnInit {
     this.loadingService.hide();
     this.isError.set(true);
     this.isEmpty.set(false);
+    this.isLoading.set(false);
   }
 
   showEmptyView() {
     this.loadingService.hide();
     this.isError.set(false);
     this.isEmpty.set(true);
+    this.isLoading.set(false);
   }
 
   showDataView() {
     this.loadingService.hide();
     this.isError.set(false);
     this.isEmpty.set(false);
+    this.isLoading.set(false);  
   }
 
   onToggleTask(task: ITask) {
@@ -77,20 +82,26 @@ export class TasksContainer implements OnInit {
   onDeleteTaskContainer(task: ITask) {
     this.deleteTaskContainer.emit(task);
   }
+
 ngOnInit() {
-  this.showLoadingView(); 
+  this.showLoadingView();
 
   this.taskService.loadTasks().subscribe({
-    next: (tasks: ITask[]) => {
-      this.tasks.set(tasks);
-      if (tasks.length === 0) {
-        this.showEmptyView();
-      } else {
-        this.showDataView();
-      }
-    },
-    error: () => {
-      this.showErrorView();
+    error: () => this.showErrorView()
+  });
+
+  this.taskService.tasks$.subscribe((tasks: ITask[] | null) => {
+    
+    if (tasks === null) {
+      return; 
+    }
+
+    this.tasks.set(tasks);
+
+    if (tasks.length === 0) {
+      this.showEmptyView(); 
+    } else {
+      this.showDataView();  
     }
   });
 }

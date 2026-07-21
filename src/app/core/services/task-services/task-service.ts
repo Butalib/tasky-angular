@@ -10,9 +10,13 @@ export class TaskService {
   constructor(
     private apiService: ApiService
   ) {}
-  private tasksSubject = new BehaviorSubject<ITask[]>([]);
+  private tasksSubject = new BehaviorSubject<ITask[] | null>(null);
   tasks$ = this.tasksSubject.asObservable();
-
+  // loadTasks() {
+  //   this.apiService.get<ITask[]>('tasks').subscribe((tasks) => {
+  //     this.tasksSubject.next(tasks);
+  //   });
+  // }
   loadTasks() {
   return this.apiService.get<ITask[]>('tasks').pipe(
     tap(tasks => {
@@ -29,7 +33,7 @@ export class TaskService {
       // Update the tasksSubject with the new task
       tap((newTask: ITask) => {
         const currentTasks = this.tasksSubject.getValue();
-        this.tasksSubject.next([...currentTasks, newTask]);
+        this.tasksSubject.next([...currentTasks!, newTask]);
       })
     );
   }
@@ -39,7 +43,7 @@ export class TaskService {
       // Update the tasksSubject with the updated task
       tap((updatedTask: ITask) => {
         const currentTasks = this.tasksSubject.getValue();
-        const updatedTasks = currentTasks.map((t) => (t.id === updatedTask.id ? updatedTask : t));
+        const updatedTasks = currentTasks!.map((t) => (t.id === updatedTask.id ? updatedTask : t));
         this.tasksSubject.next(updatedTasks);
       })
     );
@@ -50,7 +54,7 @@ export class TaskService {
       // Update the tasksSubject by removing the deleted task
       tap(() => {
         const currentTasks = this.tasksSubject.getValue();
-        this.tasksSubject.next(currentTasks.filter((t) => t.id !== taskId));
+        this.tasksSubject.next(currentTasks!.filter((t) => t.id !== taskId));
       })
     );
   }

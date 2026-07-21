@@ -50,9 +50,7 @@ export class AddEditModel {
       description: ['', [Validators.required]],
     });
   }
-
-onSubmit() {
-    
+onSubmit() {   
   //clear form 
   const taskData = this.taskForm.value;
   if (this.taskForm.invalid) {
@@ -64,8 +62,6 @@ onSubmit() {
       title: taskData.title,
       description: taskData.description,
     };
-
-
     this.taskService.updateTask(updatedTask).subscribe({
       next: () => {
         this.close.emit();
@@ -83,7 +79,6 @@ onSubmit() {
   description: taskData.description,
   completed: false
 } as ITask;
-
 this.taskService.addTask(newTask).subscribe({
   next: () => {
     this.close.emit();

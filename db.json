@@ -10,10 +10,10 @@
   ],
   "tasks": [
     {
-      "title": "sd",
+      "title": "sdثي",
       "description": "ضشصبي",
       "id": 1,
-      "completed": false
+      "completed": true
     },
     {
       "title": "مكصي",
@@ -22,21 +22,9 @@
       "completed": true
     },
     {
-      "title": "يثييثي",
-      "description": "يث2ثيث2iok",
-      "id": 3,
-      "completed": true
-    },
-    {
-      "title": "صض",
-      "description": "صضثؤ ضصشث لضبصثشيس 3لضصشثي ",
-      "completed": true,
-      "id": 4
-    },
-    {
       "title": "ضصي ",
       "description": "يسض",
-      "completed": false,
+      "completed": true,
       "id": 5
     },
     {
@@ -48,19 +36,19 @@
     {
       "title": "sd",
       "description": "قبر ",
-      "completed": false,
+      "completed": true,
       "id": 7
     },
     {
       "title": "ضرثبيسءئ",
       "description": "ص شؤس",
-      "completed": false,
+      "completed": true,
       "id": 8
     },
     {
       "title": "ثصرؤشيس",
       "description": " صؤشسئ",
-      "completed": false,
+      "completed": true,
       "id": 9
     },
     {
@@ -86,6 +74,30 @@
       "description": "Add New Task\n\nTask Title\nas iomrf  poekamd \nDescription\nAdd more details about this task...\nCancel\nSave Task",
       "completed": false,
       "id": 13
+    },
+    {
+      "title": "حمصى ",
+      "description": "حمص و شام ",
+      "completed": true,
+      "id": 14
+    },
+    {
+      "title": "ليس",
+      "description": "ربيسس",
+      "completed": false,
+      "id": 15
+    },
+    {
+      "title": "لقبيثسش",
+      "description": "ىلافلقبي",
+      "completed": false,
+      "id": 16
+    },
+    {
+      "title": "as as as as as ",
+      "description": "as as as as sa as as as as as as as as as as as ",
+      "completed": false,
+      "id": 17
     }
   ]
 }

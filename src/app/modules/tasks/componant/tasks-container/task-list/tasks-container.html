@@ -1,30 +1,28 @@
 <section class="todo-list-container">
-    <ul id="todo-list" class="todo-list">
-                <app-loader></app-loader>
-        @if (isError()) {
+  <ul id="todo-list" class="todo-list">
+    
 
-        }
-        @else if (isError()) {
-        <div class="error-state">
-            Something went wrong.
-        </div>
-        }
-        @else if (isEmpty()) {
-        <div class="empty-state">
-            No tasks available.
-        </div>
-        }
-        @else if (visibleTasks().length === 0) {
-        <div class="empty-state">
-         No matching tasks found.
-        </div>
-        }
-        @else {
-        @for (task of visibleTasks(); track task.id) {
-        <app-task [task]="task" (edit)="onEditTask(task)" (deleteTaskCompo)="onDeleteTaskContainer(task)"
-            (toggleCompleted)="onToggleTask(task)">
-        </app-task>
-        }
-        }
-    </ul>
+    @if (isLoading()) {
+      <app-loader></app-loader>
+    } 
+    
+    @else if (isError()) {
+      <div class="error-state">Something went wrong.</div>
+    } 
+    
+    @else if (isEmpty()) {
+      <div class="empty-state">No tasks available.</div>
+    } 
+    
+    @else if (visibleTasks().length === 0) {
+      <div class="empty-state">No matching tasks found.</div>
+    } 
+    
+    @else {
+      @for (task of visibleTasks(); track task.id) {
+        <app-task [task]="task" (edit)="onEditTask($event)" (deleteTaskCompo)="onDeleteTaskContainer($event)" (toggleCompleted)="onToggleTask($event)"></app-task>
+      }
+    }
+
+  </ul>
 </section>
